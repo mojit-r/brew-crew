@@ -22,7 +22,10 @@ class MainApp extends StatelessWidget {
     return StreamProvider<CustomUser?>.value(
       initialData: null,
       value: AuthService().user,
-      child: const MaterialApp(home: Wrapper()),
+      child: const MaterialApp(
+        debugShowCheckedModeBanner: false,
+        home: Wrapper(),
+      ),
     );
   }
 }

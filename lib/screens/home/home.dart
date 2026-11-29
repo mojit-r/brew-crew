@@ -14,15 +14,18 @@ class Home extends StatelessWidget {
         title: Text('Brew Crew'),
         backgroundColor: Colors.brown[400],
         actions: [
-          ElevatedButton.icon(
-            label: Text('Sign out'),
-            icon: Icon(Icons.person),
-            onPressed: () async {
-              await auth.signOut();
-            },
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.brown[50],
-              foregroundColor: Colors.black,
+          Padding(
+            padding: const EdgeInsets.only(right: 10.0),
+            child: ElevatedButton.icon(
+              label: Text('Sign out'),
+              icon: Icon(Icons.person),
+              onPressed: () async {
+                await auth.signOut();
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.brown[50],
+                foregroundColor: Colors.black,
+              ),
             ),
           ),
         ],

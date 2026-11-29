@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:brew_crew/screens/auth/register.dart';
 import 'package:brew_crew/screens/auth/sign_in.dart';
 
 class Authenticate extends StatefulWidget {
@@ -10,8 +11,19 @@ class Authenticate extends StatefulWidget {
 }
 
 class _AuthenticateState extends State<Authenticate> {
+  bool showSignIn = true;
+  void toggleView() {
+    setState(() {
+      showSignIn = !showSignIn;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
-    return const SignIn();
+    if (showSignIn) {
+      return SignIn(toggleView: toggleView);
+    } else {
+      return Register(toggleView: toggleView);
+    }
   }
 }
